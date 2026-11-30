@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F6F4EF;
+    color: #14181C;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark body {
+    background-color: #14181C;
+    color: #F1F3F5;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark / Night-shift OpenStreetMap tile treatment (charcoal slate, zero purple) */
+.fleetsaathi-dark-tiles .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(92%) saturate(0.35);
+}
+
+.fleetsaathi-light-tiles .leaflet-tile-pane {
+  filter: saturate(0.85) contrast(1.02);
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #EFECE4;
+}
+
+.fleetsaathi-dark-tiles.leaflet-container {
+  background: #14181C;
+}
+
+@keyframes truck-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(2.1);
+    opacity: 0.15;
+  }
+}
+
+.animate-truck-pulse {
+  animation: truck-pulse 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes mic-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-mic-ring {
+  animation: mic-ring 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes road-dash-scroll {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+.animate-road-dash {
+  animation: road-dash-scroll 0.65s linear infinite;
+}
+
+@keyframes wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-wheel-spin {
+  animation: wheel-spin 0.45s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes truck-cab-bounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+.animate-truck-bounce {
+  animation: truck-cab-bounce 0.36s ease-in-out infinite;
+}
+
+@keyframes saffron-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-saffron-sweep {
+  animation: saffron-sweep 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes truck-track-drive {
+  0% {
+    transform: translateX(-28px);
+  }
+  100% {
+    transform: translateX(calc(100% + 28px));
+  }
+}
+
+.animate-truck-track {
+  animation: truck-track-drive 2.2s linear infinite;
+}
+
+@keyframes marker-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.84);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(1px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-marker-drop {
+  animation: marker-drop 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-truck-pulse,
+  .animate-mic-ring,
+  .animate-pulse,
+  .animate-spin,
+  .animate-road-dash,
+  .animate-wheel-spin,
+  .animate-truck-bounce,
+  .animate-saffron-sweep,
+  .animate-truck-track,
+  .animate-marker-drop {
+    animation: none !important;
+  }
+}

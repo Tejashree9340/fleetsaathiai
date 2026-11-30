@@ -1,0 +1,6 @@
+{
+  "name": "FleetSaathi AI",
+  "description": "Voice-first fleet incident coordination and driver replacement control room for Indian transport fleets.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
